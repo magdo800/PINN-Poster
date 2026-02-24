@@ -12,26 +12,21 @@ In this project:
 
 - Two coupled ODEs are solved:
 
-\[
-\begin{aligned}
-\frac{d\Psi_1}{dx} &= \cos(x) + \Psi_1^2 + \Psi_2 - (1+x^2+\sin^2(x)),\\
-\frac{d\Psi_2}{dx} &= 2x - (1+x^2)\sin(x) + \Psi_1 \Psi_2,
-\end{aligned}
-\]
+dΨ1/dx = cos(x) + Ψ1^2 + Ψ2 - (1 + x^2 + sin(x)^2)
+dΨ2/dx = 2*x - (1 + x^2)sin(x) + Ψ1Ψ2
 
 with initial conditions \(\Psi_1(0)=0, \Psi_2(0)=1\).
 
 - Neural networks approximate the solution:
 
-\[
-\hat{\Psi}_1(x) = x \, N_1(x;\mathbf{w}), \quad \hat{\Psi}_2(x) = 1 + x \, N_2(x;\mathbf{w}),
-\]
+Ψ_hat1(x) = x * N1(x; w)
+Ψ_hat2(x) = 1 + x * N2(x; w)
 
 automatically satisfying initial conditions.
 
 - Curriculum learning is implemented to improve convergence:
-  - Train first on the simpler domain \(x \in [0,1]\)
-  - Then extend to the full domain \(x \in [0,3]\)
+  - Train first on the simpler domain x in [0,1]
+  - Then extend to the full domain (x \in [0,3]
 
 - Automatic differentiation (via PyTorch) is used to compute derivatives for the loss function and perform gradient descent.
 
